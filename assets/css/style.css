@@ -290,49 +290,50 @@ li::before {
   }
 }
 
-/* ===技能区美化=== */
+/* ===技能分类与标签=== */
 .skills-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1.5rem;
-  background: transparent;
-  border: none;
-  padding: 0;
-  box-shadow: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
 }
 .skill-category {
-  min-width: 0;
-  background: var(--card-bg);
-  padding: 1.5rem;
-  border-radius: 12px;
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: grid;
+  gap: .4rem;
+  padding: .7rem 1rem;
 }
-.skill-category:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--hover-shadow);
+.skill-category + .skill-category {
+  border-top: 1px solid var(--border-color);
 }
 .skill-category h3 {
-  font-size: 1.3rem;
-  color: var(--accent);
-  margin-bottom: 1rem;
-  display: inline-block;
-  border-bottom: 2px solid var(--accent-secondary);
-  padding-bottom: 0.3rem;
+  margin: 0;
+  color: var(--accent-text);
+  font-size: 1rem;
+  line-height: 1.4;
 }
-.tags span {
-  display: inline-block;
+@media (min-width: 768px) {
+  .skill-category {
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 1rem;
+  }
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .4rem;
+}
+.tags > span {
   background: var(--bg);
   color: var(--text-color-light);
-  padding: .4rem .8rem;
-  margin: .3rem .2rem;
+  padding: .2rem .55rem;
   border-radius: 6px;
-  font-size: .9rem;
+  font-size: .85rem;
+  line-height: 1.45;
   border: 1px solid var(--border-color);
-  transition: all 0.2s ease;
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
-.tags span:hover {
+.tags > span:hover {
   background-color: var(--button-bg);
   color: var(--button-text);
   border-color: var(--button-bg);
@@ -387,6 +388,19 @@ li::before {
 .image-container .img-size-s { flex: 0 0 auto; width: 300px; max-width: 90%; }
 .image-container .img-size-m { flex: 0 0 auto; width: 400px; max-width: 90%; }
 .image-container .img-size-l { flex: 0 0 auto; width: 550px; max-width: 90%; }
+
+.project-figure {
+  max-width: 550px;
+  margin: 1rem auto 0;
+  text-align: center;
+}
+.project-figure a, .project-figure img { display: block; }
+.project-figure img { width: 100%; height: auto; border-radius: 8px; }
+.project-figure figcaption {
+  margin-top: .4rem;
+  font-size: .85rem;
+  color: var(--text-color-light);
+}
 
 /* --- 语言切换支持 --- */
 .lang-zh {
@@ -620,9 +634,9 @@ footer {
 @media (max-width: 992px) { .has-interactions .nav-toggle { display: flex; } }
 @media (max-width: 600px) {
   body { font-size: 1rem; }
-  header { padding: 4.5rem 1rem 2rem; }
+  header { padding: 4.25rem 1rem 1.5rem; }
   header p { font-size: 1rem; }
-  .avatar { width: 110px; height: 110px; margin-bottom: 1rem; }
+  .avatar { width: 100px; height: 100px; margin-bottom: .75rem; }
   main, footer { padding: 1.5rem; }
   h1 { font-size: 2.2rem; }
   h2 { font-size: 1.7rem; }
@@ -697,6 +711,12 @@ a:hover {
   text-decoration: underline;
   text-underline-offset: .2em;
 }
+.card-content-wrapper .project-source-link {
+  color: var(--accent-text);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
 .internship-project { margin-top: 1.25rem; }
 .internship-project + .internship-project {
   margin-top: 1.5rem;
@@ -711,68 +731,42 @@ a:hover {
 }
 
 /* About / Services */
-.service-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem;align-items:stretch}
-@media (min-width:768px) and (max-width:1199px){
-  .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .service-card-featured{grid-column:1 / -1}
+.service-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
 }
-@media (min-width:1200px){
-  .service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .service-card-featured{grid-row:span 2}
-}
-.service-card{
-  min-width:0;
-  min-height:180px;
-  display:flex;
-  flex-direction:column;
+.service-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: var(--card-bg);
   padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--border-color);
   box-shadow: var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
+  transition: transform .3s ease, box-shadow .3s ease;
 }
-.service-card:hover {
+.service-card:not(.service-card-placeholder):hover {
   transform: translateY(-5px);
   box-shadow: var(--hover-shadow);
 }
-.service-card p{margin-top:.25rem}
-.service-card-featured{
-  justify-content:center;
-  border-color:var(--accent-secondary);
-  background:linear-gradient(145deg,rgba(var(--accent-rgb),.12),transparent 75%),var(--card-bg);
+.service-card p { margin-top: .25rem; }
+.service-card-placeholder {
+  align-items: center;
+  justify-content: center;
+  min-height: 5rem;
+  padding: 1rem;
+  border: 1px dashed var(--text-color-light);
+  background: transparent;
+  color: var(--text-color-light);
+  box-shadow: none;
+  text-align: center;
 }
-.service-card-featured > svg{color:var(--accent);width:32px;height:32px;margin-bottom:1rem}
-
-/* Mini Terminal */
-.terminal{
-  display: block;
-  width: 100%;
-  padding: 0;
-  color: inherit;
-  text-align: left;
-  margin-top:1.2rem;
-  border:1px solid var(--border-color);
-  border-radius:12px;
-  overflow:hidden;
-  background:var(--card-bg);
-  box-shadow:var(--shadow);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: pointer;
+@media (min-width: 768px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.terminal:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--hover-shadow);
-}
-.terminal-header{display:flex;align-items:center;gap:.4rem;padding:.5rem .8rem;background:linear-gradient(180deg, rgba(0,0,0,.08), rgba(0,0,0,.02));border-bottom:1px solid var(--border-color)}
-.terminal-header .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
-.terminal-header .dot.red{background:#ff5f56}.terminal-header .dot.yellow{background:#ffbd2e}.terminal-header .dot.green{background:#27c93f}
-.terminal-header .title{margin-left:.6rem;color:var(--text-color-light);font-weight:600}
-.terminal-body{display:block;padding:1rem;font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;font-size:.95rem}
-.terminal-body .line{display:block}
-.terminal .prompt{color:var(--accent)}
-.terminal .result{margin-top:.4rem;color:var(--text-color-light)}
 
 /* --- Social icons as pill buttons --- */
 .social{display:flex;gap:.6rem;justify-content:center;align-items:center;margin-top:1rem}
@@ -780,13 +774,6 @@ a:hover {
 .social a:hover{background:var(--button-bg);border-color:var(--button-bg);color:var(--button-text)}
 .social a{transition:transform .2s ease, background-color .2s ease, border-color .2s ease}
 .social a:hover{transform:translateY(-2px)}
-.service-card:hover{transform:translateY(-6px);}
-
-/* --- Terminal polish & caret --- */
-.terminal{background:linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.02));}
-.caret{display:inline-block;width:10px;height:1.1em;margin-left:2px;background:var(--fg);opacity:.75;animation:blink 1s step-end infinite}
-:root.dark-mode .caret{background:#e6edf5}
-@keyframes blink{50%{opacity:0}}
 
 /* tighten header spacing so icons don’t stick to text */
 header .social{margin-top:1rem}
@@ -796,11 +783,6 @@ header .social{margin-top:1rem}
 }
 .tagline, .hero-tags, header p{max-width:1100px;margin-left:auto;margin-right:auto}
 
-/* Service card lighting highlight (works with JS tilt) */
-.service-card{position:relative;overflow:hidden}
-.service-card::after{content:'';position:absolute;inset:-30%;background:radial-gradient(600px 300px at var(--mx,50%) var(--my,50%), rgba(var(--accent-rgb),.18), transparent 60%);opacity:.0;transition:opacity .2s ease;pointer-events:none}
-.service-card:hover::after{opacity:.9}
-
 @media (prefers-reduced-motion: reduce){
   html { scroll-behavior: auto; }
   *, *::before, *::after {
@@ -809,8 +791,7 @@ header .social{margin-top:1rem}
     transition-duration: .01ms !important;
   }
   .cursor { display: none; }
-  .service-card:hover{transform:none}
-  .service-card::after{display:none}
+  .service-card:not(.service-card-placeholder):hover{transform:none}
 }
 @media (pointer: coarse) { .cursor { display: none; } }
 
@@ -818,9 +799,6 @@ header .social{margin-top:1rem}
 .avatar-box{position:relative;display:inline-block}
 /* stronger header overlay to avoid edges showing on scroll */
 header::before{background:linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 60%, rgba(0,0,0,0.58) 100%);}
-
-/* Skills grid compress to one column */
-.skills-container{grid-template-columns:1fr}
 
 /* --- 顶部滚动进度条 --- */
 .scroll-progress{position:fixed;top:0;left:0;width:100%;height:4px;z-index:1100;background:transparent;pointer-events:none}

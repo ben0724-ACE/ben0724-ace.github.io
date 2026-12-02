@@ -16,15 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const navigation = document.getElementById('page-navigation');
     const navButton = document.getElementById('nav-toggle');
     const backTopButton = document.getElementById('back-to-top');
-    const terminalButton = document.getElementById('mini-terminal');
-    const terminalInput = document.getElementById('terminal-input');
-    const terminalOutput = document.getElementById('terminal-output');
     const sections = [...document.querySelectorAll('main section[id]')];
     const navLinks = [...navigation.querySelectorAll('a[href^="#"]')];
     const collapsibleSections = [...document.querySelectorAll('.collapsible-section')];
-    const commands = ['help', 'skills', 'about'];
-    let command = 'help';
-    let typingTimer;
     let language = readPreference('language') === 'zh' ? 'zh' : 'en';
     const savedTheme = readPreference('theme');
     let themePreference = ['light', 'dark'].includes(savedTheme) ? savedTheme : null;
@@ -61,36 +55,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!themePreference) setTheme();
     });
 
-    function renderTerminal(animate = false) {
-        clearInterval(typingTimer);
-        const outputs = {
-            en: {
-                help: 'Commands: help, skills, about',
-                skills: 'AI Agents / RAG / Vision / ROS / Automation / Data Analysis',
-                about: 'Building AI agents, robotics and automation systems.'
-            },
-            zh: {
-                help: '可用命令: help, skills, about',
-                skills: 'AI Agent / RAG / 视觉 / ROS / 自动化 / 数据分析',
-                about: '专注 AI Agent、机器人与自动化开发。'
-            }
-        };
-        terminalOutput.textContent = outputs[language][command];
-        terminalInput.textContent = animate && !reducedMotion.matches ? '' : command;
-        terminalButton.setAttribute('aria-label', language === 'zh' ? `切换命令，当前为 ${command}` : `Next command; current command: ${command}`);
-        if (animate && !reducedMotion.matches) {
-            let length = 0;
-            typingTimer = setInterval(() => {
-                terminalInput.textContent = command.slice(0, ++length);
-                if (length >= command.length) clearInterval(typingTimer);
-            }, 70);
-        }
-    }
-    terminalButton.addEventListener('click', () => {
-        command = commands[(commands.indexOf(command) + 1) % commands.length];
-        renderTerminal(true);
-    });
-
     function setLanguage(nextLanguage, remember = false) {
         language = nextLanguage;
         root.lang = language === 'zh' ? 'zh-CN' : 'en';
@@ -112,7 +76,6 @@ document.addEventListener('DOMContentLoaded', () => {
         backTopButton.setAttribute('aria-label', language === 'zh' ? '回到顶部' : 'Back to top');
         backTopButton.title = backTopButton.getAttribute('aria-label');
         if (remember) savePreference('language', language);
-        renderTerminal();
         setTheme();
         updateScrollState();
     }
@@ -169,7 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     mobileLayout.addEventListener('change', () => setNavigation(false));
     navLinks.forEach(link => {
-        link.addEventListener('click', () => {
+        link.addEventListener('click', event => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             const target = document.getElementById(link.hash.slice(1));
             if (target?.classList.contains('collapsible-section')) setExpanded(target, true, false);
             if (mobileLayout.matches) {
@@ -209,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 动画仅作为增强效果；基本阅读、导航、下载和按钮不依赖外部脚本。
     const gsap = window.gsap;
     if (!gsap || reducedMotion.matches) return;
-    const animationTargets = 'header h1, header p, .avatar, .hero-tags .pill, header .social a, .service-card, .skill-category, main li';
+    const animationTargets = 'header h1, header p, .avatar, .hero-tags .pill, header .social a, main li';
     try {
         gsap.from('.avatar, header h1, header p, .hero-tags .pill, header .social a', {
             autoAlpha: 0, y: 18, duration: 0.7, stagger: 0.05, clearProps: 'opacity,visibility,transform'
@@ -223,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
         }, { threshold: 0.05 });
-        document.querySelectorAll('.service-card, .skill-category, .collapsible-content > ul > li').forEach(element => observer.observe(element));
+        document.querySelectorAll('.collapsible-content > ul > li').forEach(element => observer.observe(element));
 
         const backgroundImages = [...document.querySelectorAll('.header-bg-slider img')];
         let backgroundIndex = 0;
@@ -250,18 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('a, button').forEach(element => {
                 element.addEventListener('mouseenter', () => cursor.classList.add('grow'));
                 element.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
-            });
-            document.querySelectorAll('.service-card').forEach(card => {
-                card.addEventListener('mousemove', event => {
-                    if (reducedMotion.matches) return;
-                    const bounds = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', `${event.clientX - bounds.left}px`);
-                    card.style.setProperty('--my', `${event.clientY - bounds.top}px`);
-                    gsap.to(card, { rotateX: (event.clientY - bounds.top - bounds.height / 2) / bounds.height * -12,
-                        rotateY: (event.clientX - bounds.left - bounds.width / 2) / bounds.width * 12,
-                        transformPerspective: 1000, duration: 0.18, overwrite: true });
-                });
-                card.addEventListener('mouseleave', () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.35 }));
             });
             document.querySelectorAll('.pill, header .social a').forEach(element => {
                 element.addEventListener('mousemove', event => {
@@ -340,8 +292,6 @@ document.addEventListener('DOMContentLoaded', () => {
         reducedMotion.addEventListener('change', () => {
             syncBackgroundAnimation();
             if (reducedMotion.matches) {
-                clearInterval(typingTimer);
-                renderTerminal();
                 gsap.killTweensOf(animationTargets);
                 gsap.set(animationTargets, { clearProps: 'opacity,visibility,transform' });
             }

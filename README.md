@@ -81,7 +81,6 @@ Modify the following content in the `index.html` file:
 
 ### About / Services
 - Edit the `#about` section cards to reflect your focus areas.
-- The mini-terminal supports playful demo commands. Click it to cycle: `help → skills → about`.
 
 ### Adjust Styles
 In the `assets/css/style.css` file:
@@ -90,7 +89,6 @@ In the `assets/css/style.css` file:
 - Customize animation effects
 - Hero additions: `.tagline`, `.hero-tags .pill`
 - Services: `.service-grid`, `.service-card`
-- Terminal: `.terminal`, `.terminal-header`, `.terminal-body`
 - **Important Note on Asset Paths**: When referencing images, fonts, or other assets in CSS, ensure you use the correct relative paths. For example, if your `style.css` is in `assets/css/` and your image is in `assets/img/`, the path in CSS should be `../img/your-image.jpg` (using `../` to go up one directory).
 
 ### Add New Features
@@ -200,7 +198,6 @@ my-homepage/
 
 ### 关于我 / 服务
 - 编辑 `#about` 版块服务卡片，贴合你的优势方向。
-- 迷你终端支持趣味演示命令，点击循环：`help → skills → about`。
 
 ### 调整样式
 在 `assets/css/style.css` 文件中：
@@ -209,7 +206,6 @@ my-homepage/
 - 自定义动画效果
 - 页头新增：`.tagline`、`.hero-tags .pill`
 - 服务区：`.service-grid`、`.service-card`
-- 终端：`.terminal`、`.terminal-header`、`.terminal-body`
 - **关于资源路径的重要说明**: 在CSS中引用图片、字体或其他资源时，请确保使用正确的相对路径。例如，如果您的 `style.css` 在 `assets/css/` 目录下，而您的图片在 `assets/img/` 目录下，那么CSS中的路径应为 `../img/your-image.jpg`（使用 `../` 返回上一级目录）。
 
 ### 添加新功能
@@ -238,13 +234,13 @@ my-homepage/
 
 ## Accessibility and loading / 可访问性与加载
 
-- Native keyboard controls support language, theme, the terminal and collapsible sections. Collapsed content cannot receive keyboard focus.
+- Native keyboard controls support language, theme and collapsible sections. Collapsed content cannot receive keyboard focus.
 - Desktop navigation and the mobile contents menu use shareable anchors and browser history.
 - Content remains available without JavaScript or external animation libraries. System theme is followed until a manual choice is saved.
 - Offscreen images load lazily, with explicit dimensions. Optimized WebP images keep the original JPG/GIF files in `assets/img/`; animated replacements retain their timing and loops.
 - Reduced-motion preferences disable decorative effects, and the particle canvas stops rendering when idle.
 
-- 语言、主题、终端和折叠区使用原生键盘控件，收起内容不会获得键盘焦点。
+- 语言、主题和折叠区使用原生键盘控件，收起内容不会获得键盘焦点。
 - 桌面目录与手机目录均支持锚点分享和浏览器前进、返回。
 - 禁用 JavaScript 或外部动画库不可用时，正文仍可访问。主题在用户手动选择前跟随系统。
 - 非首屏图片懒加载并预留尺寸；压缩版 WebP 与原始 JPG/GIF 均保留，动图保留播放时长和循环设置。
